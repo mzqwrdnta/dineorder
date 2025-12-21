@@ -79,8 +79,15 @@ class Order extends Model
     public function calculateTotals()
     {
         $subtotal = $this->items->sum('subtotal');
-        $tax = $subtotal * 0.11; // 11% tax
-        $serviceCharge = 0; // Can be configured
+
+        // Get tax settings from database
+        $taxEnabled = Setting::isTaxEnabled();
+        $taxRate = Setting::getTaxRate();
+        $serviceChargeEnabled = Setting::isServiceChargeEnabled();
+        $serviceChargeRate = Setting::getServiceChargeRate();
+
+        $tax = $taxEnabled ? ($subtotal * $taxRate / 100) : 0;
+        $serviceCharge = $serviceChargeEnabled ? ($subtotal * $serviceChargeRate / 100) : 0;
         $total = $subtotal + $tax + $serviceCharge - $this->discount;
 
         $this->update([

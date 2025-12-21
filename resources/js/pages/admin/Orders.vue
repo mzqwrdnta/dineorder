@@ -1,9 +1,12 @@
 <template>
     <div class="admin-page">
         <div class="page-header">
-            <div>
-                <h1>Pesanan</h1>
-                <p class="page-subtitle">Kelola semua pesanan pelanggan</p>
+            <div class="header-info">
+                <div class="header-icon">🔔</div>
+                <div>
+                    <h1>Pesanan</h1>
+                    <p class="page-subtitle">Kelola semua pesanan pelanggan</p>
+                </div>
             </div>
             <div class="header-actions">
                 <select v-model="filterStatus" class="form-input form-select">
@@ -33,12 +36,15 @@
                 v-for="order in filteredOrders" 
                 :key="order.id"
                 class="order-card"
-                :class="order.status"
+                :class="'status-' + order.status"
             >
                 <div class="order-header">
                     <div class="order-main-info">
                         <h3 class="order-number">{{ order.order_number }}</h3>
-                        <span class="order-table">🪑 Meja {{ order.table?.table_number }}</span>
+                        <div class="order-table-badge">
+                            <span class="table-emoji">🪑</span>
+                            Meja {{ order.table?.table_number }}
+                        </div>
                     </div>
                     <div class="order-status-badges">
                         <span class="badge" :class="getStatusBadge(order.status)">
@@ -59,7 +65,7 @@
                         :key="item.id"
                         class="order-item"
                     >
-                        <span class="item-qty">{{ item.quantity }}x</span>
+                        <div class="item-qty-badge">{{ item.quantity }}x</div>
                         <span class="item-name">{{ item.menu_item_name }}</span>
                         <span class="item-price">{{ formatPrice(item.subtotal) }}</span>
                     </div>
@@ -81,16 +87,19 @@
                 </div>
 
                 <div class="order-meta">
-                    <span class="order-time">
-                        🕐 {{ formatDateTime(order.created_at) }}
+                    <span class="meta-item">
+                        <span class="meta-icon">🕐</span>
+                        {{ formatDateTime(order.created_at) }}
                     </span>
-                    <span v-if="order.customer_name" class="order-customer">
-                        👤 {{ order.customer_name }}
+                    <span v-if="order.customer_name" class="meta-item">
+                        <span class="meta-icon">👤</span>
+                        {{ order.customer_name }}
                     </span>
                 </div>
 
                 <div class="order-notes" v-if="order.notes">
-                    <strong>Catatan:</strong> {{ order.notes }}
+                    <span class="notes-icon">📝</span>
+                    <span><strong>Catatan:</strong> {{ order.notes }}</span>
                 </div>
 
                 <div class="order-actions">
@@ -105,14 +114,14 @@
                         </button>
                         <button 
                             v-if="order.status === 'confirmed'"
-                            class="btn btn-sm btn-primary"
+                            class="btn btn-sm btn-accent"
                             @click="updateOrderStatus(order, 'preparing')"
                         >
                             👨‍🍳 Mulai Masak
                         </button>
                         <button 
                             v-if="order.status === 'preparing'"
-                            class="btn btn-sm btn-primary"
+                            class="btn btn-sm btn-secondary"
                             @click="updateOrderStatus(order, 'ready')"
                         >
                             🔔 Siap
@@ -132,7 +141,7 @@
                             ✓ Selesai
                         </button>
                         <button 
-                            class="btn btn-sm btn-outline"
+                            class="btn btn-sm btn-outline btn-danger"
                             @click="updateOrderStatus(order, 'cancelled')"
                         >
                             ✕ Batal
@@ -219,7 +228,7 @@ export default {
             const badges = {
                 pending: 'badge-warning',
                 confirmed: 'badge-info',
-                preparing: 'badge-primary',
+                preparing: 'badge-accent',
                 ready: 'badge-success',
                 served: 'badge-success',
                 completed: 'badge-success',
@@ -330,16 +339,40 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    background: white;
+    padding: 1.5rem;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--accent-100) 0%, var(--accent-200) 100%);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
 }
 
 .page-header h1 {
-    font-size: 1.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
     margin-bottom: 0.25rem;
+    color: var(--neutral-800);
 }
 
 .page-subtitle {
     color: var(--neutral-500);
+    font-size: 0.9375rem;
 }
 
 .header-actions {
@@ -348,7 +381,7 @@ export default {
 }
 
 .header-actions .form-select {
-    width: 180px;
+    width: 200px;
 }
 
 .loading-container {
@@ -365,164 +398,277 @@ export default {
 
 .order-card {
     background: white;
-    border-radius: var(--radius-xl);
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-    border-left: 4px solid var(--neutral-300);
+    border-radius: var(--radius-2xl);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-card);
+    border-left: 5px solid var(--neutral-300);
     transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.order-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    opacity: 0.05;
+    transform: translate(30%, -30%);
 }
 
 .order-card:hover {
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-xl);
+    transform: translateY(-2px);
 }
 
-.order-card.pending {
+.order-card.status-pending {
     border-left-color: var(--warning-500);
 }
+.order-card.status-pending::before {
+    background: var(--warning-500);
+}
 
-.order-card.confirmed {
+.order-card.status-confirmed {
     border-left-color: var(--info-500);
 }
+.order-card.status-confirmed::before {
+    background: var(--info-500);
+}
 
-.order-card.preparing {
+.order-card.status-preparing {
+    border-left-color: var(--accent-500);
+}
+.order-card.status-preparing::before {
+    background: var(--accent-500);
+}
+
+.order-card.status-ready {
     border-left-color: var(--primary-500);
 }
-
-.order-card.ready {
-    border-left-color: var(--success-500);
+.order-card.status-ready::before {
+    background: var(--primary-500);
 }
 
-.order-card.served {
+.order-card.status-served {
     border-left-color: var(--success-500);
 }
-
-.order-card.completed {
-    border-left-color: var(--success-500);
-    opacity: 0.8;
+.order-card.status-served::before {
+    background: var(--success-500);
 }
 
-.order-card.cancelled {
+.order-card.status-completed {
+    border-left-color: var(--success-600);
+    opacity: 0.85;
+}
+
+.order-card.status-cancelled {
     border-left-color: var(--error-500);
-    opacity: 0.6;
+    opacity: 0.65;
 }
 
 .order-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    margin-bottom: 1rem;
-    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--neutral-100);
 }
 
 .order-number {
-    font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--primary-600);
-    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary-600) 0%, var(--secondary-500) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
 }
 
-.order-table {
+.order-table-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    background: linear-gradient(135deg, var(--neutral-100) 0%, var(--neutral-50) 100%);
+    border-radius: var(--radius-lg);
     font-size: 0.875rem;
-    color: var(--neutral-500);
+    color: var(--neutral-600);
+    font-weight: 500;
+}
+
+.table-emoji {
+    font-size: 1rem;
 }
 
 .order-status-badges {
     display: flex;
     gap: 0.5rem;
+    flex-wrap: wrap;
 }
 
 .order-items {
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
 }
 
 .order-item {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.5rem 0;
+    gap: 1rem;
+    padding: 0.625rem 0;
+    border-bottom: 1px dashed var(--neutral-100);
 }
 
-.item-qty {
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.item-qty-badge {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--primary-100) 0%, var(--primary-200) 100%);
+    color: var(--primary-700);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-weight: 700;
-    color: var(--primary-600);
-    min-width: 2rem;
+    font-size: 0.875rem;
 }
 
 .item-name {
     flex: 1;
     color: var(--neutral-700);
+    font-weight: 500;
 }
 
 .item-price {
-    font-weight: 500;
+    font-weight: 600;
     color: var(--neutral-600);
 }
 
 .order-summary {
-    padding: 1rem;
-    background: var(--neutral-50);
-    border-radius: var(--radius-lg);
-    margin-bottom: 1rem;
+    padding: 1.25rem;
+    background: linear-gradient(135deg, var(--neutral-50) 0%, white 100%);
+    border-radius: var(--radius-xl);
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--neutral-100);
 }
 
 .summary-item {
     display: flex;
     justify-content: space-between;
-    padding: 0.25rem 0;
-    font-size: 0.875rem;
+    padding: 0.375rem 0;
+    font-size: 0.9375rem;
     color: var(--neutral-600);
 }
 
 .summary-item.total {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--neutral-900);
-    padding-top: 0.5rem;
-    margin-top: 0.5rem;
-    border-top: 1px solid var(--neutral-200);
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--neutral-800);
+    padding-top: 0.75rem;
+    margin-top: 0.75rem;
+    border-top: 2px dashed var(--neutral-200);
 }
 
 .order-meta {
     display: flex;
     gap: 1.5rem;
-    font-size: 0.8125rem;
+    margin-bottom: 1rem;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
     color: var(--neutral-500);
-    margin-bottom: 0.75rem;
+}
+
+.meta-icon {
+    font-size: 1rem;
 }
 
 .order-notes {
-    padding: 0.75rem;
-    background: var(--warning-500);
-    background: rgba(234, 179, 8, 0.1);
-    border-radius: var(--radius);
-    font-size: 0.875rem;
-    color: var(--warning-600);
-    margin-bottom: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--tertiary-50) 0%, var(--tertiary-100) 100%);
+    border-radius: var(--radius-xl);
+    font-size: 0.9375rem;
+    color: var(--warning-700);
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--tertiary-200);
+}
+
+.notes-icon {
+    font-size: 1.125rem;
 }
 
 .order-actions {
     display: flex;
     align-items: center;
     gap: 1rem;
-    padding-top: 1rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--neutral-100);
 }
 
 .status-actions {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--error-50) 0%, var(--pink-50) 100%);
+    color: var(--error-600);
+    border: 1px solid var(--error-200);
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, var(--error-100) 0%, var(--pink-100) 100%);
 }
 
 .payment-actions {
     margin-left: auto;
 }
 
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1.25rem;
+}
+
+.empty-state-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--neutral-800);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state-description {
+    color: var(--neutral-500);
+    font-size: 1rem;
+}
+
 @media (max-width: 768px) {
     .page-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 1rem;
+        gap: 1.25rem;
     }
     
     .header-actions {
@@ -535,7 +681,7 @@ export default {
     
     .order-header {
         flex-direction: column;
-        gap: 0.75rem;
+        gap: 1rem;
     }
     
     .order-status-badges {

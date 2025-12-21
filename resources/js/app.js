@@ -1,4 +1,4 @@
-    import { createApp } from 'vue';
+import { createApp } from 'vue';
 import { createRouter, createWebHistory } from 'vue-router';
 import { createPinia } from 'pinia';
 import App from './App.vue';
@@ -83,6 +83,11 @@ const routes = [
                 path: 'orders',
                 name: 'admin-orders',
                 component: () => import('./pages/admin/Orders.vue'),
+            },
+            {
+                path: 'settings',
+                name: 'admin-settings',
+                component: () => import('./pages/admin/Settings.vue'),
             },
         ],
     },

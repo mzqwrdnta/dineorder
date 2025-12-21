@@ -146,17 +146,40 @@ export default {
 </script>
 
 <style scoped>
+/* Modal overlay - from global but override for this specific modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
 .item-modal {
+    background: white;
+    border-radius: 1.5rem;
+    border: 3px solid #1a1a1a;
+    box-shadow: 8px 8px 0 0 #1a1a1a;
     max-width: 450px;
+    width: 100%;
     max-height: 90vh;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
+/* Image Section - Memphis */
 .modal-image {
     position: relative;
-    height: 220px;
+    height: 200px;
     overflow: hidden;
+    border-bottom: 3px solid #1a1a1a;
 }
 
 .modal-image img {
@@ -171,68 +194,101 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--primary-100), var(--secondary-100));
+    background: linear-gradient(135deg, var(--bg-yellow), var(--bg-coral), var(--bg-cyan));
     font-size: 5rem;
 }
 
 .close-btn {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
-    width: 36px;
-    height: 36px;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: white;
-    border: none;
-    border-radius: var(--radius-full);
-    font-size: 1.125rem;
+    border: 3px solid #1a1a1a;
+    border-radius: 50%;
+    font-size: 1.25rem;
+    font-weight: 900;
     cursor: pointer;
-    box-shadow: var(--shadow-md);
-    transition: all var(--transition-fast);
+    box-shadow: 3px 3px 0 0 #1a1a1a;
+    transition: all 0.15s ease;
 }
 
 .close-btn:hover {
-    background: var(--neutral-100);
-    transform: scale(1.1);
+    background: var(--bg-coral);
+    color: white;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 0 #1a1a1a;
 }
 
 .item-badges {
     position: absolute;
-    bottom: 1rem;
-    left: 1rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
     display: flex;
     gap: 0.5rem;
 }
 
+.item-badges .badge {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    border-radius: 2rem;
+    border: 2px solid #1a1a1a;
+    box-shadow: 2px 2px 0 0 #1a1a1a;
+}
+
+.badge-primary {
+    background: var(--bg-yellow);
+    color: #1a1a1a;
+}
+
+.badge-warning {
+    background: var(--bg-coral);
+    color: white;
+}
+
+/* Body Section */
+.modal-body {
+    padding: 1.25rem 1.5rem;
+    overflow-y: auto;
+    flex: 1;
+}
+
 .item-category {
     font-size: 0.875rem;
-    color: var(--neutral-500);
+    font-weight: 700;
+    color: #525252;
     margin-bottom: 0.5rem;
 }
 
 .item-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--neutral-900);
+    font-size: 1.375rem;
+    font-weight: 900;
+    color: #1a1a1a;
     margin-bottom: 0.75rem;
 }
 
 .item-description {
-    color: var(--neutral-600);
+    color: #525252;
+    font-weight: 500;
     line-height: 1.6;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
 }
 
+/* Price Section - Memphis */
 .item-price-section {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     padding: 1rem;
-    background: var(--neutral-50);
-    border-radius: var(--radius-lg);
+    background: var(--bg-yellow);
+    border-radius: 1rem;
+    border: 2px solid #1a1a1a;
 }
 
 .price-display {
@@ -242,31 +298,34 @@ export default {
 }
 
 .current-price {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--primary-600);
+    font-size: 1.375rem;
+    font-weight: 900;
+    color: #1a1a1a;
 }
 
 .original-price {
     font-size: 1rem;
-    color: var(--neutral-400);
+    color: #737373;
     text-decoration: line-through;
 }
 
 .discount-badge {
-    background: var(--error-500);
+    background: var(--bg-coral);
     color: white;
     padding: 0.25rem 0.5rem;
-    border-radius: var(--radius);
+    border-radius: 0.5rem;
+    border: 2px solid #1a1a1a;
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 .prep-time {
     font-size: 0.875rem;
-    color: var(--neutral-500);
+    font-weight: 600;
+    color: #525252;
 }
 
+/* Quantity Section - Memphis */
 .quantity-section {
     display: flex;
     align-items: center;
@@ -275,19 +334,79 @@ export default {
 }
 
 .quantity-section label {
-    font-weight: 600;
-    color: var(--neutral-700);
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: white;
+    border: 3px solid #1a1a1a;
+    border-radius: 2rem;
+    padding: 0.25rem;
+}
+
+.quantity-selector button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg-yellow);
+    font-size: 1.25rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.quantity-selector button:hover {
+    background: var(--bg-coral);
+    color: white;
+}
+
+.quantity-selector span {
+    min-width: 40px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #1a1a1a;
 }
 
 .notes-section {
-    margin-bottom: 1rem;
+    margin-bottom: 0.5rem;
 }
 
+/* Footer - Memphis */
 .modal-footer {
+    display: flex;
+    align-items: center;
     gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-top: 3px dashed #e5e5e5;
+    background: var(--bg-cyan);
+}
+
+.modal-footer .btn {
+    flex: 1;
 }
 
 .modal-footer .btn-lg {
-    flex: 1;
+    flex: 2;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .modal-image {
+        height: 160px;
+    }
+    
+    .modal-body {
+        padding: 1rem;
+    }
+    
+    .item-title {
+        font-size: 1.25rem;
+    }
 }
 </style>

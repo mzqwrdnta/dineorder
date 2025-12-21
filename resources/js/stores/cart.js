@@ -9,6 +9,12 @@ export const useCartStore = defineStore('cart', {
         customerPhone: '',
         notes: '',
         isDrawerOpen: false,
+        // Tax settings
+        taxEnabled: true,
+        taxRate: 11,
+        serviceChargeEnabled: false,
+        serviceChargeRate: 0,
+        taxSettingsLoaded: false,
     }),
 
     getters: {
@@ -23,23 +29,53 @@ export const useCartStore = defineStore('cart', {
         },
 
         tax: (state) => {
+            if (!state.taxEnabled) return 0;
             const subtotal = state.items.reduce((total, item) => {
                 return total + (item.price * item.quantity);
             }, 0);
-            return subtotal * 0.11; // 11% tax
+            return subtotal * (state.taxRate / 100);
+        },
+
+        serviceCharge: (state) => {
+            if (!state.serviceChargeEnabled) return 0;
+            const subtotal = state.items.reduce((total, item) => {
+                return total + (item.price * item.quantity);
+            }, 0);
+            return subtotal * (state.serviceChargeRate / 100);
         },
 
         total: (state) => {
             const subtotal = state.items.reduce((total, item) => {
                 return total + (item.price * item.quantity);
             }, 0);
-            return subtotal + (subtotal * 0.11);
+            const tax = state.taxEnabled ? subtotal * (state.taxRate / 100) : 0;
+            const serviceCharge = state.serviceChargeEnabled ? subtotal * (state.serviceChargeRate / 100) : 0;
+            return subtotal + tax + serviceCharge;
         },
 
         isEmpty: (state) => state.items.length === 0,
     },
 
     actions: {
+        async fetchTaxSettings() {
+            if (this.taxSettingsLoaded) return;
+
+            try {
+                const response = await axios.get('/api/public/settings/tax');
+                if (response.data.success) {
+                    const data = response.data.data;
+                    this.taxEnabled = data.tax_enabled;
+                    this.taxRate = data.tax_rate;
+                    this.serviceChargeEnabled = data.service_charge_enabled;
+                    this.serviceChargeRate = data.service_charge_rate;
+                    this.taxSettingsLoaded = true;
+                }
+            } catch (error) {
+                console.error('Failed to fetch tax settings:', error);
+                // Keep defaults if fetch fails
+            }
+        },
+
         setTableNumber(tableNumber) {
             this.tableNumber = tableNumber;
         },

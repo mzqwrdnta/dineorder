@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\MenuItemController;
 use App\Http\Controllers\Api\TableController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\SettingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -41,6 +42,9 @@ Route::prefix('public')->group(function () {
 
     // Add items to existing order
     Route::post('orders/{order}/items', [OrderController::class, 'addItems']);
+
+    // Get tax settings (public for cart calculation)
+    Route::get('settings/tax', [SettingController::class, 'taxSettings']);
 });
 
 // Admin routes (protected)
@@ -70,4 +74,12 @@ Route::prefix('admin')->middleware('admin.auth')->group(function () {
     Route::delete('orders/{order}/items/{item}', [OrderController::class, 'removeItem']);
     Route::get('orders-statistics', [OrderController::class, 'statistics']);
     Route::get('orders-kitchen', [OrderController::class, 'kitchen']);
+
+    // Settings
+    Route::get('settings', [SettingController::class, 'index']);
+    Route::get('settings/tax', [SettingController::class, 'taxSettings']);
+    Route::post('settings/tax', [SettingController::class, 'updateTaxSettings']);
+    Route::get('settings/{key}', [SettingController::class, 'show']);
+    Route::put('settings/{key}', [SettingController::class, 'update']);
 });
+

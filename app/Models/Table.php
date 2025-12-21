@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use Illuminate\Support\Facades\Storage;
 
 class Table extends Model
@@ -63,18 +62,20 @@ class Table extends Model
     public function generateQrCode()
     {
         $url = $this->order_url;
-        $filename = 'qrcodes/table-' . $this->table_number . '.svg';
+        $filename = 'qrcodes/table-' . $this->table_number . '.png';
 
-        // Generate QR code as SVG
-        $qrCode = QrCode::format('svg')
-            ->size(300)
-            ->errorCorrection('H')
-            ->generate($url);
+        // Use Google Charts API to generate QR code
+        $googleChartUrl = 'https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=' . urlencode($url) . '&choe=UTF-8';
 
-        Storage::disk('public')->put($filename, $qrCode);
+        // Download and save the QR code
+        $qrCodeContent = file_get_contents($googleChartUrl);
 
-        $this->update(['qr_code' => $filename]);
+        if ($qrCodeContent !== false) {
+            Storage::disk('public')->put($filename, $qrCodeContent);
+            $this->update(['qr_code' => $filename]);
+            return $filename;
+        }
 
-        return $filename;
+        return null;
     }
 }

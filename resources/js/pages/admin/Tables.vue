@@ -453,14 +453,16 @@ export default {
     gap: 0.75rem;
 }
 
+/* Stats - Memphis Style */
 .table-stats {
     display: flex;
     gap: 1.5rem;
     margin-bottom: 1.5rem;
     padding: 1rem 1.5rem;
     background: white;
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow);
+    border-radius: 1rem;
+    border: 3px solid #1a1a1a;
+    box-shadow: 4px 4px 0 0 #1a1a1a;
 }
 
 .stat-item {
@@ -471,12 +473,13 @@ export default {
 
 .stat-value {
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 900;
 }
 
 .stat-label {
     font-size: 0.875rem;
-    color: var(--neutral-500);
+    font-weight: 700;
+    color: #525252;
 }
 
 .loading-container {
@@ -485,42 +488,52 @@ export default {
     padding: 4rem;
 }
 
+/* Table Cards Grid */
 .tables-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 1rem;
 }
 
+/* Table Card - Memphis Style */
 .table-card {
     background: white;
-    border-radius: var(--radius-xl);
+    border-radius: 1.25rem;
     padding: 1.25rem;
     text-align: center;
-    box-shadow: var(--shadow);
-    transition: all var(--transition-normal);
-    border-left: 4px solid var(--success-500);
+    border: 3px solid #1a1a1a;
+    box-shadow: 4px 4px 0 0 #1a1a1a;
+    transition: all 0.15s ease;
+}
+
+.table-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 #1a1a1a;
+}
+
+.table-card.available {
+    border-color: var(--success-500);
+    box-shadow: 4px 4px 0 0 var(--success-500);
 }
 
 .table-card.occupied {
-    border-left-color: var(--warning-500);
+    border-color: var(--bg-coral);
+    box-shadow: 4px 4px 0 0 var(--bg-coral);
 }
 
 .table-card.reserved {
-    border-left-color: var(--info-500);
+    border-color: var(--bg-cyan);
+    box-shadow: 4px 4px 0 0 var(--bg-cyan);
 }
 
 .table-card.inactive {
     opacity: 0.5;
 }
 
-.table-card:hover {
-    box-shadow: var(--shadow-lg);
-}
-
 .table-number {
     font-size: 2rem;
-    font-weight: 800;
-    color: var(--neutral-900);
+    font-weight: 900;
+    color: #1a1a1a;
     margin-bottom: 0.5rem;
 }
 
@@ -529,24 +542,54 @@ export default {
     justify-content: center;
     gap: 1rem;
     font-size: 0.8125rem;
-    color: var(--neutral-500);
+    font-weight: 600;
+    color: #525252;
     margin-bottom: 0.75rem;
 }
 
+/* Status Select - Memphis */
 .status-select {
     width: 100%;
-    padding: 0.5rem;
-    border: 1px solid var(--neutral-200);
-    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+    border: 2px solid #1a1a1a;
+    border-radius: 2rem;
     font-size: 0.8125rem;
+    font-weight: 700;
     cursor: pointer;
     margin-bottom: 0.75rem;
+    background: white;
+}
+
+.status-select:focus {
+    outline: none;
+    box-shadow: 2px 2px 0 0 #1a1a1a;
 }
 
 .table-actions {
     display: flex;
     justify-content: center;
-    gap: 0.25rem;
+    gap: 0.5rem;
+}
+
+.table-actions .btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    background: white;
+    border: 2px solid #1a1a1a;
+    box-shadow: 2px 2px 0 0 #1a1a1a;
+    transition: all 0.15s ease;
+}
+
+.table-actions .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 0 #1a1a1a;
+    background: var(--bg-yellow);
 }
 
 .form-row {
@@ -560,11 +603,13 @@ export default {
     align-items: center;
     gap: 0.5rem;
     cursor: pointer;
+    font-weight: 700;
 }
 
 .checkbox-label input {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--bg-coral);
 }
 
 .qr-modal .qr-body {
@@ -575,11 +620,16 @@ export default {
     display: flex;
     justify-content: center;
     margin-bottom: 1rem;
+    padding: 1rem;
+    background: white;
+    border: 3px solid #1a1a1a;
+    border-radius: 1rem;
 }
 
 .qr-url {
     font-size: 0.8125rem;
-    color: var(--neutral-500);
+    font-weight: 600;
+    color: #525252;
     word-break: break-all;
 }
 
@@ -605,5 +655,102 @@ export default {
     .tables-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+}
+
+/* Modal Overlay & Popup - Memphis Style */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    padding: 1rem;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background: white;
+    border-radius: 1.5rem;
+    border: 3px solid #1a1a1a;
+    box-shadow: 8px 8px 0 0 #1a1a1a;
+    max-width: 480px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.9) translateY(20px);
+    opacity: 0;
+    transition: all 0.2s ease;
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: var(--bg-cyan);
+    border-bottom: 3px solid #1a1a1a;
+    border-radius: calc(1.5rem - 3px) calc(1.5rem - 3px) 0 0;
+}
+
+.modal-header h3 {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-top: 3px dashed #e5e5e5;
+    background: var(--bg-yellow);
+    border-radius: 0 0 calc(1.5rem - 3px) calc(1.5rem - 3px);
+}
+
+/* Empty State - Memphis */
+.empty-state {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: white;
+    border-radius: 1.5rem;
+    border: 3px solid #1a1a1a;
+    box-shadow: 5px 5px 0 0 #1a1a1a;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+
+.empty-state-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
 }
 </style>

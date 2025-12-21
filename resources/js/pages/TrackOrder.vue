@@ -252,6 +252,47 @@ export default {
 .track-page {
     min-height: 100vh;
     padding-bottom: 3rem;
+    background: var(--bg-yellow);
+}
+
+/* Header - Memphis Style */
+.app-header {
+    background: white;
+    border-bottom: 3px solid #1a1a1a;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--bg-yellow);
+    border-radius: 0.75rem;
+    border: 3px solid #1a1a1a;
+    box-shadow: 3px 3px 0 0 #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.375rem;
+}
+
+.logo-text {
+    font-size: 1.375rem;
+    font-weight: 900;
+    color: #1a1a1a;
 }
 
 .loading-container,
@@ -264,74 +305,120 @@ export default {
     gap: 1rem;
 }
 
-.track-main {
-    padding-top: 2rem;
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid #1a1a1a;
+    border-top-color: var(--bg-coral);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
 }
 
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.track-main {
+    padding-top: 1.5rem;
+}
+
+/* Success Banner - Memphis */
 .success-banner {
     text-align: center;
-    padding: 2.5rem 1.5rem;
-    margin-bottom: 2rem;
+    padding: 2rem 1.5rem;
+    margin-bottom: 1.5rem;
+    background: white;
+    border-radius: 1.5rem;
+    border: 3px solid #1a1a1a;
+    box-shadow: 5px 5px 0 0 #1a1a1a;
 }
 
 .success-icon {
-    font-size: 4rem;
-    margin-bottom: 1rem;
+    width: 80px;
+    height: 80px;
+    background: var(--success-500);
+    border-radius: 50%;
+    border: 3px solid #1a1a1a;
+    box-shadow: 4px 4px 0 0 #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 1rem;
 }
 
 .success-banner h2 {
-    font-size: 1.75rem;
-    color: var(--neutral-900);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #1a1a1a;
     margin-bottom: 0.5rem;
 }
 
 .success-banner p {
-    color: var(--neutral-500);
+    color: #525252;
+    font-weight: 600;
 }
 
+/* Order Card - Memphis */
 .order-card {
-    padding: 0;
+    background: white;
+    border-radius: 1.5rem;
+    border: 3px solid #1a1a1a;
+    box-shadow: 5px 5px 0 0 #1a1a1a;
     overflow: hidden;
+    margin-bottom: 1.5rem;
 }
 
 .order-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    padding: 1.5rem;
-    background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
-    color: white;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-cyan);
+    border-bottom: 3px solid #1a1a1a;
+    color: #1a1a1a;
 }
 
 .order-number {
     font-size: 1.25rem;
-    font-weight: 700;
+    font-weight: 900;
     margin-bottom: 0.25rem;
 }
 
 .order-table {
     font-size: 0.9375rem;
-    opacity: 0.9;
+    font-weight: 700;
 }
 
 .order-time {
     font-size: 0.875rem;
-    opacity: 0.9;
+    font-weight: 700;
+    background: white;
+    padding: 0.375rem 0.75rem;
+    border-radius: 2rem;
+    border: 2px solid #1a1a1a;
 }
 
+/* Status Section */
 .order-status-section {
-    padding: 1.5rem;
-    border-bottom: 1px solid var(--neutral-100);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 3px dashed #e5e5e5;
 }
 
 .order-status-section h4,
 .order-items-section h4 {
     font-size: 0.875rem;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--neutral-500);
-    margin-bottom: 1.25rem;
+    color: #525252;
+    margin-bottom: 1rem;
 }
 
 .status-tracker {
@@ -349,9 +436,9 @@ export default {
     position: absolute;
     left: 0.9375rem;
     top: -1rem;
-    width: 2px;
+    width: 3px;
     height: 1rem;
-    background: var(--neutral-200);
+    background: #e5e5e5;
 }
 
 .status-step.completed .step-line {
@@ -373,38 +460,45 @@ export default {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--neutral-100);
+    background: #f5f5f5;
+    border: 2px solid #d4d4d4;
     border-radius: 50%;
     font-size: 1rem;
 }
 
 .status-step.completed .step-icon {
     background: var(--success-500);
+    border-color: #1a1a1a;
 }
 
 .status-step.current .step-icon {
-    background: var(--primary-500);
+    background: var(--bg-yellow);
+    border: 2px solid #1a1a1a;
+    box-shadow: 2px 2px 0 0 #1a1a1a;
     animation: pulse 2s infinite;
 }
 
 .step-title {
-    font-weight: 600;
-    color: var(--neutral-600);
+    font-weight: 700;
+    color: #737373;
 }
 
 .status-step.completed .step-title,
 .status-step.current .step-title {
-    color: var(--neutral-900);
+    color: #1a1a1a;
+    font-weight: 800;
 }
 
 .step-time {
     font-size: 0.75rem;
-    color: var(--neutral-400);
+    font-weight: 600;
+    color: #a3a3a3;
 }
 
+/* Items Section */
 .order-items-section {
-    padding: 1.5rem;
-    border-bottom: 1px solid var(--neutral-100);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 3px dashed #e5e5e5;
 }
 
 .order-items {
@@ -417,14 +511,15 @@ export default {
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    padding: 0.75rem;
-    background: var(--neutral-50);
-    border-radius: var(--radius);
+    padding: 0.875rem;
+    background: var(--bg-yellow);
+    border-radius: 0.75rem;
+    border: 2px solid #1a1a1a;
 }
 
 .item-qty {
-    font-weight: 700;
-    color: var(--primary-600);
+    font-weight: 900;
+    color: #1a1a1a;
     min-width: 2rem;
 }
 
@@ -433,56 +528,168 @@ export default {
 }
 
 .item-name {
-    font-weight: 600;
-    color: var(--neutral-800);
+    font-weight: 700;
+    color: #1a1a1a;
 }
 
 .item-notes {
     font-size: 0.8125rem;
-    color: var(--neutral-500);
+    color: #525252;
     font-style: italic;
 }
 
 .item-price {
-    font-weight: 600;
-    color: var(--neutral-700);
+    font-weight: 800;
+    color: #1a1a1a;
 }
 
+/* Summary Section */
 .order-summary-section {
-    padding: 1.5rem;
+    padding: 1.25rem 1.5rem;
 }
 
 .summary-row {
     display: flex;
     justify-content: space-between;
     padding: 0.5rem 0;
-    color: var(--neutral-600);
+    font-weight: 600;
+    color: #525252;
 }
 
 .summary-row.total {
     font-size: 1.125rem;
-    font-weight: 700;
-    color: var(--neutral-900);
-    border-top: 2px solid var(--neutral-200);
+    font-weight: 900;
+    color: #1a1a1a;
+    border-top: 3px dashed #e5e5e5;
     padding-top: 1rem;
     margin-top: 0.5rem;
 }
 
+/* Payment Status */
 .payment-status {
     padding: 1rem 1.5rem;
-    background: var(--neutral-50);
+    background: #f5f5f5;
     text-align: center;
 }
 
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    font-weight: 800;
+    border-radius: 2rem;
+    border: 2px solid #1a1a1a;
+}
+
+.badge-success {
+    background: var(--success-500);
+    color: white;
+}
+
+.badge-warning {
+    background: var(--bg-yellow);
+    color: #1a1a1a;
+}
+
+/* Actions - Memphis */
 .track-actions {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    margin-top: 2rem;
+    margin-top: 1.5rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 800;
+    border-radius: 1rem;
+    border: 3px solid #1a1a1a;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--bg-coral);
+    color: white;
+    box-shadow: 4px 4px 0 0 #1a1a1a;
+}
+
+.btn-primary:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 #1a1a1a;
+}
+
+.btn-outline {
+    background: white;
+    color: #1a1a1a;
+    box-shadow: 4px 4px 0 0 #1a1a1a;
+}
+
+.btn-outline:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 #1a1a1a;
+    background: var(--bg-yellow);
+}
+
+.btn-lg {
+    padding: 1rem 2rem;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    background: white;
+    border-radius: 1.5rem;
+    border: 3px solid #1a1a1a;
+    box-shadow: 5px 5px 0 0 #1a1a1a;
+    padding: 2rem;
+}
+
+.empty-state-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.empty-state-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 1rem;
 }
 
 @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.1); opacity: 0.8; }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .success-banner {
+        padding: 1.5rem 1rem;
+    }
+    
+    .success-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 2rem;
+    }
+    
+    .success-banner h2 {
+        font-size: 1.25rem;
+    }
+    
+    .order-header {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+    
+    .order-time {
+        align-self: flex-start;
+    }
 }
 </style>
